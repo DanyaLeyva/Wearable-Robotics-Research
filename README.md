@@ -1,6 +1,9 @@
 # Wearable Robotics Research
 
-## Simulation-Based Evaluation of Hip Assistance During Rescue-Pulling Tasks
+## Simulation-Based Evaluation of Hip-Assistance Timing and Magnitude During Rescue-Pulling Tasks
+
+**Research Program:** CAHSI LREU 2026–2027  
+**Last Updated:** November 25, 2026
 
 ### Project Overview
 
@@ -10,17 +13,15 @@ The project uses Python and a simplified biomechanical model to evaluate hypothe
 
 ### Research Objectives
 
-- Develop a simplified biomechanical model of a rescue-pulling task.
-- Estimate hip-joint torque under different pulling conditions.
+- Develop and verify a simplified biomechanical model of rescue-pulling tasks.
+- Estimate hip-joint torque under different postures and pulling conditions.
 - Investigate how assistance timing and magnitude affect residual hip torque.
 - Compare assisted and unassisted simulation results.
-- Explore comparison with publicly available biomechanics datasets.
+- Explore comparisons with publicly available experimental biomechanics datasets.
 
 ### Methodology
 
-The initial model uses a two-dimensional, quasi-static representation of the torso and hip joint.
-
-Current assumed parameters include:
+The current model uses a two-dimensional, quasi-static representation of the torso and hip joint.
 
 | Parameter | Value |
 |---|---|
@@ -28,49 +29,111 @@ Current assumed parameters include:
 | Torso mass | 30 kg |
 | Pulling force | 100 N |
 | Gravitational acceleration | 9.81 m/s² |
-| Initial assistance magnitude | 10 N·m |
+| Constant assistance magnitude | 10 N·m |
+| Simulation duration | 5 seconds |
+| Simulation time step | 0.01 seconds |
 
-The simulation also models a hypothetical five-second torso movement between 10° and 45° of forward lean.
+The simulation evaluates hypothetical forward and backward torso movements between 10° and 45° of lean.
 
-### Preliminary Results
+The assistance model limits applied assistance to the required torque magnitude to prevent overcompensation.
 
-Initial experiments include:
+Model verification includes analytical calculations, force-geometry checks, limiting cases, and assistance-control verification.
 
-1. Baseline assisted versus unassisted hip-torque comparison.
-2. Five-second time-based movement simulation.
-3. Early, middle, and late assistance timing comparisons.
-4. Assistance magnitude comparisons from 0 to 20 N·m.
-5. Pulling-force sensitivity analysis from 50 to 150 N.
+### Simulation Results
 
-Under the initial time-based model, peak absolute unassisted hip torque was approximately 36.46 N·m.
+#### Time-Based Constant-Assistance Comparison
 
-These results are preliminary and depend on the model assumptions.
+| Condition | Peak Torque (N·m) | Mean Absolute Torque (N·m) | Integrated Absolute Torque (N·m·s) |
+|---|---:|---:|---:|
+| Forward — Unassisted | 36.46 | 15.38 | 76.88 |
+| Forward — Assisted | 26.46 | 7.22 | 36.09 |
+| Backward — Unassisted | 87.38 | 77.11 | 385.56 |
+| Backward — Assisted | 77.38 | 67.11 | 335.56 |
+
+#### Percentage Reductions
+
+| Metric | Forward Lean | Backward Lean |
+|---|---:|---:|
+| Peak absolute torque | 27.42% | 11.44% |
+| Mean absolute torque | 53.05% | 12.97% |
+| Integrated absolute torque | 53.05% | 12.97% |
+
+Preliminary exploratory experiments also include early, middle, and late assistance timing, assistance magnitudes from 0 to 20 N·m, and pulling forces from 50 to 150 N.
+
+These experiments will be expanded and standardized during the next research phase.
+
+### Experimental Biomechanics Data
+
+The Utah Manipulation and Locomotion (MeLLO) Data Library was identified as a potential source of experimental human-object interaction measurements.
+
+Dataset repository: https://github.com/nluttmer1/MeLLO-Data-Library
+
+Preliminary analysis focuses on Subject 1, Shopping Cart Trial 1, and includes:
+
+- AddBiomechanics joint-angle and movement data.
+- VICON motion-capture marker trajectories.
+- dSpace force and torque signal extraction.
+- Experimental sampling frequency and data-quality checks.
+- Identification of synchronization pulses.
+
+#### Synchronization Results
+
+Three corresponding synchronization pulses were identified in the VICON and dSpace recordings.
+
+| Measurement | Result |
+|---|---:|
+| Matching synchronization pulses | 3 |
+| VICON motion-capture frequency | 100 Hz |
+| VICON analog sampling frequency | 1,000 Hz |
+| Estimated synchronization offset | 3.745057 s |
+| Offset standard deviation | 1.162 ms |
+
+These findings support preliminary temporal alignment between the motion-capture and force recordings.
+
+Experimental measurements have not yet been incorporated into the hip-torque model or used to validate its predictions.
 
 ### Repository Structure
 
-- `notebooks/` — Jupyter notebooks containing model calculations and simulations.
-- `results/` — Exported CSV files and simulation figures.
+- `notebooks/` — Baseline simulations, model verification, and experimental data analysis.
+- `results/` — Exported CSV files, quantitative results, and simulation figures.
 - `src/` — Reserved for reusable Python modules.
-- `data/` — Reserved for future biomechanics datasets.
-- `papers/` — Research literature and notes maintained locally.
+- `data/raw/` — Experimental datasets maintained locally and excluded from Git tracking.
+- `papers/` — Research literature and reference materials maintained locally.
+
+### Software and Dependencies
+
+- Python
+- JupyterLab
+- NumPy
+- pandas
+- Matplotlib
+- SciPy
+- h5py
+- ezc3d
 
 ### Limitations
 
-The current model uses hypothetical parameters and prescribed movement trajectories. It does not yet incorporate measured human movement, detailed musculoskeletal dynamics, or experimentally validated exoskeleton behavior.
+The current model uses assumed biomechanical parameters and prescribed movement trajectories. It does not incorporate detailed musculoskeletal dynamics, inertial effects, or experimentally validated exoskeleton behavior.
 
-Numerical reductions in residual torque should not be interpreted as demonstrated reductions in muscle effort, fatigue, or injury risk.
+Numerical reductions in residual hip torque should not be interpreted as demonstrated reductions in muscle effort, metabolic expenditure, fatigue, or injury risk.
+
+The experimental dataset requires further investigation of force calibration, coordinate conventions, trial alignment, and potential clock drift before integration into the simulation.
+
+Shopping cart manipulation is also not directly equivalent to a rescue-pulling task.
 
 ### Future Work
 
-- Refine model assumptions and force geometry.
-- Standardize assistance-control strategies.
-- Evaluate assistance timing and magnitude across additional conditions.
-- Identify suitable experimental biomechanics datasets.
-- Compare model predictions with relevant measured data.
-- Document findings and prepare final research deliverables.
+| Timeline | Research Activities |
+|---|---|
+| January 18–25, 2027 | Implement phase-dependent assistance profiles. |
+| January 25–February 1, 2027 | Conduct parameter sweeps for assistance timing, magnitude, pulling force, and slope. |
+| February 1–8, 2027 | Perform sensitivity analysis of uncertain model assumptions. |
+| February 8–15, 2027 | Finalize figures, documentation, research report, and poster. |
+
+Additional work will investigate the integration of experimental movement and force measurements into the biomechanical model.
 
 ### Research Program
 
 CAHSI Local Research Experience for Undergraduates (LREU), 2026–2027.
 
-**Status:** Preliminary simulation development and analysis.
+**Current Status:** Fall baseline simulation and verification completed. Preliminary experimental data analysis and synchronization offset estimation completed. Phase-dependent assistance evaluation and experimental data integration remain in development.
