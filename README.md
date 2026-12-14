@@ -136,4 +136,44 @@ Additional work will investigate the integration of experimental movement and fo
 
 CAHSI Local Research Experience for Undergraduates (LREU), 2026–2027.
 
+<<<<<<< HEAD
 **Current Status:** Fall baseline simulation and verification completed. Preliminary experimental data analysis and synchronization offset estimation completed. Phase-dependent assistance evaluation and experimental data integration remain in development.
+=======
+**Status:** Preliminary simulation development and analysis.
+### Research Progress — December 14, 2026
+
+#### Experimental Data Analysis
+
+- Processed experimental motion capture and force sensor
+  data from the MeLLO dataset.
+- Identified synchronization pulses between VICON and dSpace.
+- Calculated a synchronization offset of approximately 3.745 seconds.
+- Extracted and processed force signals from Shopping Cart Trial 1.
+- Estimated experimental torso inclination using motion capture data.
+- Aligned experimental movement and force signals for comparison.
+
+#### Phase-Dependent Assistance
+
+- Implemented eight assistance strategies across forward
+  and backward leaning postures.
+- Evaluated rectangular and smooth assistance profiles.
+- Established a common assistance effort of 7 N·m·s.
+- Completed numerical verification of all 16 conditions.
+
+#### Latest Findings
+
+- Constant assistance reduced forward peak torque by 3.94%.
+- Middle-phase assistance reduced backward peak torque by 5.24%.
+- Smooth middle assistance reduced backward peak torque by 4.74%.
+
+These preliminary simulation results suggest that assistance
+timing effectiveness depends on posture and torque distribution.
+
+Experimental force units and coordinate conventions still
+require verification before quantitative hip-torque validation.
+
+**Current Status:** Baseline simulation, preliminary experimental
+data processing, and phase-dependent assistance comparisons completed.
+
+**Last Updated:** December 14, 2026.
+>>>>>>> 1e1b133 (Complete experimental data processing and equal-effort assistance comparisons)
